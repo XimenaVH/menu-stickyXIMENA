@@ -1,0 +1,148 @@
+/* style.css */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ondas pastel fijas */
+body::before {
+  content: '';
+  position: fixed;
+  top: -150px;
+  left: -150px;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 182, 193, 0.3); /* rosa pastel */
+  border-radius: 50%;
+  z-index: -1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -150px;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 192, 203, 0.25); /* rosa claro */
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.main {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menú sticky */
+.menu {
+  padding: 40px;
+  padding-top: 20px;
+  padding-right: 80px;
+  background: #ffe4e1; /* rosa pastel claro */
+}
+
+.menu-content {
+  padding-top: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.menu h1 {
+  margin-bottom: 30px;
+  font-weight: 600;
+  color: #d87cae;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #d87cae;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #ff6f91;
+}
+
+.autor {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #b565a7;
+}
+
+.content {
+  padding: 40px;
+  text-align: center;
+  flex: 1;
+}
+
+.content h2 {
+  margin: 100px 0;
+  font-weight: 600;
+  color: #d87cae;
+}
+
+/* Botón y responsive */
+.menu button {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .menu {
+    height: 100%;
+    padding: 20px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: 0.5s;
+    z-index: 10;
+  }
+
+  .menu-activo {
+    transform: translateX(0%);
+  }
+
+  .menu button {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    position: absolute;
+    right: -50px;
+    top: 20px;
+    background: #d87cae;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+
+  .menu-content{
+    position: static;
+  }
+
+  .content {
+    padding: 20px 20px;
+  }
+}
